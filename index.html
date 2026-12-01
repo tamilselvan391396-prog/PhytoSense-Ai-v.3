@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174d38"><meta name="description" content="PhytoSense AI plant disease photo screening for farmers">
+<title>PhytoSense AI | Plant Health Assistant</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark">🌱</div><div><strong>PhytoSense <span>AI</span></strong><small>PLANT HEALTH FIELD ASSISTANT</small></div></div><div class="status"><i></i> PHOTO DIAGNOSIS</div></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">SMART FARMING • ROOTED IN LOCAL KNOWLEDGE</p><h1>Healthier crops<br><em>start with a scan.</em></h1><p>Upload a plant photo to screen for likely diseases, understand practical remedies and prevention, and explore cautious Tamil traditional botanical practices.</p><div class="hero-tags"><span>📷 Photo diagnosis</span><span>🌿 Tamil plant practices</span><span>📍 Local guidance</span></div></div><div class="hero-plant" aria-hidden="true">🌿</div></section>
+<section class="notice"><b>Farmer safety first</b><span>AI screening is not a laboratory diagnosis. Do not apply a treatment based only on this result. Confirm serious or spreading problems with your local KVK, agricultural officer or diagnostic lab.</span></section>
+<section class="section-head"><p class="eyebrow">PLANT HEALTH CHECK</p><h2>Let’s understand what’s affecting your crop</h2></section>
+<section class="card scan-card">
+<div class="card-title"><div class="round-icon">📸</div><div><h3>Upload an affected plant photo</h3><p>Take a close, sharp photo in natural daylight.</p></div></div>
+<label class="field-label" for="cropType">Which crop is affected?</label><select id="cropType"><option value="unknown">Not sure / Other crop</option><option>Rice / Paddy</option><option>Tomato</option><option>Banana</option><option>Chilli</option><option>Cotton</option><option>Brinjal</option><option>Coconut</option><option>Mango</option><option>Groundnut</option><option>Maize</option><option>Turmeric</option><option>Onion</option><option>Sugarcane</option></select>
+<div class="upload-box"><div class="upload-symbol">🍃</div><strong>Capture or choose a leaf photo</strong><small>Show the affected area clearly. Avoid shadows and blurry images.</small><div class="action-row"><label class="btn primary" for="plantCamera">📷 Take photo</label><label class="btn secondary" for="plantFile">🖼️ Choose photo</label></div><input id="plantCamera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden><input id="plantFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></div>
+<div class="preview-wrap hidden" id="plantPreviewWrap"><img id="plantPreview" alt="Selected plant photo"><button class="remove-btn" id="removePlant" type="button">Remove photo</button></div>
+<label class="field-label location-label" for="locationInput">Your village / town / district (optional)</label><div class="location-row"><input id="locationInput" type="text" placeholder="e.g. Thanjavur, Tamil Nadu"><button class="btn secondary" id="useLocation" type="button">📍 Use my location</button></div><small class="location-note" id="locationStatus">Location helps tailor general local guidance. You can type it instead of sharing GPS.</small>
+<label class="field-label" for="language">Result language</label><select id="language"><option>English</option><option>Tamil</option></select>
+<button class="btn primary full" id="analyzePlant" disabled>Analyze plant photo <span>→</span></button><p class="hint">For better screening, upload one close-up of the affected leaf and, if possible, another photo of the whole plant.</p>
+</section>
+<section class="result-card hidden" id="plantResult" aria-live="polite"></section>
+<section class="how"><p class="eyebrow">WHAT YOU WILL GET</p><h2>From symptoms to safer next steps</h2><div class="how-grid"><div><span>01</span><b>Likely disease</b><small>Visible symptoms and possible causes</small></div><div><span>02</span><b>Remedies</b><small>Practical steps and cautious botanical options</small></div><div><span>03</span><b>Prevention</b><small>Field hygiene and location-aware guidance</small></div></div></section>
+<section class="settings-card"><button class="settings-toggle" id="settingsToggle" type="button">⚙️ Connection status <span>＋</span></button><div class="settings-body hidden" id="settingsBody"><p id="connectionStatus">Checking the PhytoSense API…</p><small>Your DeepSeek API key is stored only on the backend server. Never paste it into this page.</small></div></section>
+<footer><div class="footer-brand">🌱 PhytoSense AI</div><p>Practical, evidence-aware crop health guidance for farmers.</p><small>Plant disease photo screening • No audio analysis</small></footer>
+</main><div class="toast" id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
